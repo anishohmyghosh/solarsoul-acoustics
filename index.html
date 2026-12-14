@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOLRSOUL Acoustics</title>
-<meta name="description" content="SOLRSOUL Acoustics: grown, tuned and returnable sound materials. A design cycle, existing solutions, researchers, hypothetical concepts and a moodboard.">
+<title>Soular Acoustics</title>
+<meta name="description" content="Soular Acoustics: grown, tuned and returnable sound materials. A design cycle, existing solutions, researchers, hypothetical concepts and a moodboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..700;1,300..700&family=Manrope:wght@300..700&family=Goldman:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f0c25e'/%3E%3Cg fill='none' stroke='%238fd18a' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Ccircle cx='32' cy='32' r='26' opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <body>
 <div class="grain" aria-hidden="true"></div>
 <nav class="nav" aria-label="Sections">
-  <a href="#top" class="brand"><span class="ring-dot"></span><span><b>SOLR</b>SOUL</span><small>acoustics</small></a>
+  <a href="#top" class="brand"><span class="ring-dot"></span><span><b>SOUL</b>AR</span><small>acoustics</small></a>
   <div class="nav-links">
     <a href="#cycle">Cycle</a><a href="#noise">Noise</a><a href="#concepts">Concepts</a><a href="#existing">Existing</a><a href="#mood">Moodboard</a><a href="#sources">Sources</a>
   </div>
@@ -196,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <p class="eyebrow">Grown, tuned, returned</p>
-    <h1><b>SOLR</b><em>SOUL</em><span>acoustics</span></h1>
+    <h1><b>SOUL</b><em>AR</em><span>acoustics</span></h1>
     <p class="hero-sub">Sound materials that start as sunlight and end as soil. Grow them, tune them to the room, let the room listen back, then return them to the field. Softer cities, louder birds.</p>
     <div class="hero-cta"><a class="pill gold" href="#cycle">See the cycle</a><a class="pill ghost" href="#noise">Why noise matters</a><a class="pill ghost" href="#mood">Moodboard</a></div>
   </div>
@@ -206,7 +206,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   <div class="wrap">
     <p class="eyebrow reveal">The idea</p>
     <h2 class="reveal">Absorb where it hurts. <em>Reflect where it sings.</em></h2>
-    <p class="lede reveal">Most acoustic products are made once, glued up, and landfilled. SOLRSOUL Acoustics treats sound control as a crop with seasons. The goal isn't silence. It's a better balance: less engine and HVAC hum, more wind, water, voices and birds.</p>
+    <p class="lede reveal">Most acoustic products are made once, glued up, and landfilled. Soular Acoustics treats sound control as a crop with seasons. The goal isn't silence. It's a better balance: less engine and HVAC hum, more wind, water, voices and birds.</p>
     <div class="principle">
       <div class="pcard reveal"><div class="k">SOLAR</div><h3>Feedstock is sunlight</h3><p>Hemp, eelgrass, wood wool, cork, mycelium on farm waste. These are absorbers that photosynthesis already built, full of the open, porous structure that turns sound into a little heat.</p></div>
       <div class="pcard reveal"><div class="k">SOUL</div><h3>Rooms that feel alive</h3><p>A dead-quiet room feels wrong too. Good diffusion keeps music and conversation warm. The aim is a room that sounds like people actually live there.</p></div>
@@ -254,7 +254,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
         <div class="meter"><i id="audMeter"></i></div>
         <label>City noise <span id="cityV">55 dB</span><input type="range" id="city" min="30" max="85" value="55"></label>
         <label>Nature activity <span id="bioV">dawn</span><input type="range" id="bio" min="0" max="100" value="70"></label>
-        <label class="toggle"><input type="checkbox" id="treat"> Add SOLRSOUL treatment: tuned absorbers that cut the low band and leave birdsong alone</label>
+        <label class="toggle"><input type="checkbox" id="treat"> Add Soular treatment: tuned absorbers that cut the low band and leave birdsong alone</label>
         <label class="toggle"><input type="checkbox" id="adapt" checked> Birds shift pitch upward under noise</label>
         <button class="pill ghost sm" id="listen" style="align-self:flex-start">Listen (synthesized)</button>
         <p class="note">A simple model, not a recording. City noise piles up below about 2 kHz, and each call counts as heard if it clears the noise in its own frequency band.</p>
@@ -326,7 +326,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   </div>
 </section>
 
-<footer><div class="wrap">SOLRSOUL Acoustics · a concept page, drafted Nov 2026. The concepts are speculative and the companies are real. Moodboard images are generated in code, with no outside imagery.</div></footer>
+<footer><div class="wrap">Soular Acoustics · a concept page, drafted Nov 2026. The concepts are speculative and the companies are real. Moodboard images are generated in code, with no outside imagery.</div></footer>
 
 <script>
 // ───────── data ─────────
@@ -536,7 +536,7 @@ function watch(){ document.querySelectorAll('.reveal:not(.in)').forEach(el => io
     const a0 = (i / N) * Math.PI * 2 - Math.PI/2 + 0.2, a1 = ((i+1) / N) * Math.PI * 2 - Math.PI/2 - 0.2;
     html += `<path d="M${Math.cos(a0)*R} ${Math.sin(a0)*R} A${R} ${R} 0 0 1 ${Math.cos(a1)*R} ${Math.sin(a1)*R}" fill="none" stroke="#6f7d6e" stroke-width="1.5" marker-end="url(#arr)"/>`;
   }
-  html += `<g id="sunCore"><circle r="70" fill="url(#sunG)" opacity=".55"/><circle r="34" fill="#f0c25e"/><text y="5" style="font-family:Goldman;font-size:13px;fill:#1b2118;font-weight:700">SOLR</text></g>`;
+  html += `<g id="sunCore"><circle r="70" fill="url(#sunG)" opacity=".55"/><circle r="34" fill="#f0c25e"/><text y="5" style="font-family:Goldman;font-size:13px;fill:#1b2118;font-weight:700">SOUL</text></g>`;
   html += `<g id="orbitRay"><line x1="0" y1="0" x2="0" y2="${-R+38}" stroke="#f0c25e" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/></g>`;
   PHASES.forEach((ph, i) => {
     const a = (i / N) * Math.PI * 2 - Math.PI/2, px = Math.cos(a) * R, py = Math.sin(a) * R;
