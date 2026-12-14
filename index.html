@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLRSOUL Acoustics</title>
+<meta name="description" content="SOLRSOUL Acoustics: grown, tuned and returnable sound materials. A design cycle, existing solutions, researchers, hypothetical concepts and a moodboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..700;1,300..700&family=Manrope:wght@300..700&family=Goldman:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f0c25e'/%3E%3Cg fill='none' stroke='%238fd18a' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='18'/%3E%3Ccircle cx='32' cy='32' r='26' opacity='.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0a0f0d; --bg2:#0e1512; --panel:rgba(255,255,255,.04); --panel2:rgba(255,255,255,.07); --line:rgba(239,233,216,.12);
+  --ink:#efe9d8; --mute:#a7b3a4; --dim:#6f7d6e;
+  --gold:#f0c25e; --amber:#e9a53f; --leaf:#8fd18a; --teal:#5fc0a0; --sky:#9bd3e6; --coral:#ef8a72; --plum:#b99be6;
+  --disp:'Fraunces',Georgia,serif; --body:'Manrope',system-ui,sans-serif; --tech:'Goldman',var(--body);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+em{font-style:italic;color:var(--gold)}
+::selection{background:var(--gold);color:#17221c}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:20px;
+  padding:9px 12px 9px 18px;border-radius:999px;background:rgba(10,15,13,.6);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);max-width:calc(100vw - 24px)}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--tech);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.03em;white-space:nowrap}
+.brand b{color:var(--gold)} .brand small{font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--leaf)}
+.ring-dot{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fff3cf,var(--gold) 55%,transparent 56%),radial-gradient(circle,transparent 60%,var(--leaf) 62%,transparent 75%);box-shadow:0 0 14px rgba(240,194,94,.7)}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links a{font-size:13px;text-decoration:none;color:var(--mute);padding:6px 11px;border-radius:999px;transition:.25s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:rgba(240,194,94,.12)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.sec{position:relative;padding:120px 0}
+.sec.alt{background:linear-gradient(180deg,var(--bg),var(--bg2) 15%,var(--bg2) 85%,var(--bg))}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.05;letter-spacing:-.015em;margin-bottom:22px}
+h3{font-family:var(--disp);font-weight:500;font-size:24px;line-height:1.2;margin-bottom:8px}
+.lede{color:var(--mute);font-size:19px;max-width:62ch;margin-bottom:34px}
+.small{font-size:13px;color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--ease),background .3s,border-color .3s;border:1px solid transparent}
+.pill.gold{background:linear-gradient(135deg,#ffe3a0,var(--gold) 55%,var(--amber));color:#1b2118;box-shadow:0 8px 30px -10px rgba(240,194,94,.7)}
+.pill.ghost{border-color:var(--line);background:var(--panel);color:var(--ink)}
+.pill:hover{transform:translateY(-2px)}
+.pill.sm{padding:7px 14px;font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{padding:7px 16px;border-radius:999px;font-size:13px;color:var(--mute);transition:.25s}
+.seg button.on{background:rgba(240,194,94,.16);color:var(--ink)}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.t-exists{color:var(--leaf)} .t-research{color:var(--sky)} .t-hypo{color:var(--plum)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px;width:100%}
+.hero h1{font-family:var(--tech);font-weight:700;font-size:clamp(46px,9vw,128px);line-height:.95;letter-spacing:.01em}
+.hero h1 b{color:var(--gold)} .hero h1 em{font-family:var(--disp);font-weight:400;color:var(--ink);font-style:italic}
+.hero h1 span{display:block;font-family:var(--disp);font-style:italic;font-weight:300;font-size:.5em;color:var(--leaf);letter-spacing:0;margin-top:8px}
+.hero-sub{font-size:20px;color:var(--mute);max-width:52ch;margin:26px 0 32px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(transparent,var(--bg));z-index:1}
+
+/* principle */
+.principle{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.pcard{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:26px}
+.pcard .k{font-family:var(--tech);font-size:13px;letter-spacing:.14em;color:var(--gold);margin-bottom:10px}
+.pcard p{color:var(--mute);font-size:15.5px}
+
+/* cycle */
+.cycle{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:50px;align-items:center}
+#cycleSvg{width:100%;height:auto;max-width:560px;display:block;margin:0 auto;overflow:visible}
+#cycleSvg .node{cursor:pointer}
+#cycleSvg .node circle.b{fill:#121a16;stroke:var(--line);stroke-width:1.5;transition:.3s}
+#cycleSvg .node.on circle.b{fill:#2a2412;stroke:var(--gold)}
+#cycleSvg .node:hover circle.b{stroke:var(--gold)}
+#cycleSvg text{font-family:var(--body);fill:var(--ink);font-size:13px;font-weight:600;text-anchor:middle;pointer-events:none}
+#cycleSvg text.n{font-family:var(--tech);font-size:11px;fill:var(--gold)}
+.phase{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:30px;min-height:420px}
+.phase .no{font-family:var(--tech);color:var(--gold);font-size:13px;letter-spacing:.18em}
+.phase h3{font-size:34px;margin:6px 0 4px}
+.phase .sun{color:var(--leaf);font-style:italic;font-family:var(--disp);margin-bottom:16px}
+.phase p{color:var(--mute);font-size:15.5px;margin-bottom:14px}
+.phase .rows{display:grid;gap:10px;margin-top:16px}
+.phase .row{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:14.5px;padding-top:10px;border-top:1px solid var(--line)}
+.phase .row b{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700;padding-top:3px}
+.cycle-ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:26px}
+
+/* noise */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:10px 0 50px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel)}
+.stat .v{font-family:var(--tech);font-size:34px;color:var(--gold);line-height:1}
+.stat .v small{font-size:15px;color:var(--mute)}
+.stat p{font-size:14px;color:var(--mute);margin-top:10px}
+.mixer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.spec{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#070b09;min-height:380px}
+#specCanvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.spec .axis{position:absolute;left:12px;top:10px;bottom:10px;display:flex;flex-direction:column;justify-content:space-between;font-size:10.5px;color:var(--dim);font-family:var(--tech);pointer-events:none}
+.spec .legend{position:absolute;right:12px;top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;font-size:11.5px;pointer-events:none}
+.spec .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mix-ctl{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:26px;display:flex;flex-direction:column;gap:18px}
+.mix-ctl label{display:block;font-size:13px;color:var(--mute)}
+.mix-ctl label span{float:right;font-family:var(--tech);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--leaf),var(--gold),var(--coral));margin-top:10px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff3cf;border:3px solid var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff3cf;border:3px solid var(--gold);cursor:pointer}
+.meter{height:12px;border-radius:12px;background:rgba(255,255,255,.06);overflow:hidden}
+.meter i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--coral),var(--gold),var(--leaf));transition:width .4s var(--ease)}
+.readout{font-family:var(--tech);font-size:40px;line-height:1;color:var(--leaf)}
+.readout small{font-family:var(--body);font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--gold);width:16px;height:16px}
+.note{font-size:13.5px;color:var(--mute);border-left:2px solid var(--gold);padding-left:12px}
+.effects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.effects .pcard h3{font-size:20px}
+
+/* concepts */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.concept{border:1px solid var(--line);border-radius:24px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s var(--ease)}
+.concept:hover{border-color:rgba(240,194,94,.45);transform:translateY(-3px)}
+.concept canvas{width:100%;height:170px;display:block;background:#0b120f}
+.concept .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.concept .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.concept .mode{font-size:11px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.concept p{color:var(--mute);font-size:15px}
+.concept .bridge{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.concept .bridge b{color:var(--sky);font-weight:600}
+.concept .loop{font-size:13px;color:var(--leaf)}
+
+/* tuner */
+.tuner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border:1px solid var(--line);border-radius:26px;padding:30px;background:var(--panel);margin-top:50px}
+#tunerSvg{width:100%;height:auto;max-height:280px}
+.freq{font-family:var(--tech);font-size:52px;color:var(--gold);line-height:1}
+.freq small{font-size:18px;color:var(--mute)}
+.band{margin:8px 0 16px;color:var(--leaf);font-family:var(--disp);font-style:italic;font-size:19px}
+
+/* existing */
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.xcard{border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.xcard .where{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.xcard h4{font-family:var(--disp);font-weight:500;font-size:20px}
+.xcard p{font-size:14px;color:var(--mute)}
+.xcard .mat{font-size:12px;color:var(--leaf);margin-top:auto;padding-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--mute);background:var(--panel);transition:.25s}
+.filters button.on{color:var(--ink);border-color:var(--gold);background:rgba(240,194,94,.1)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 34px;margin-top:20px}
+.person{padding:16px 0;border-top:1px solid var(--line)}
+.person b{font-family:var(--disp);font-weight:500;font-size:18px}
+.person .aff{font-size:12px;color:var(--dim);letter-spacing:.06em}
+.person p{font-size:14px;color:var(--mute);margin-top:4px}
+
+/* mood */
+.mood{columns:4 240px;column-gap:14px}
+.tile{break-inside:avoid;margin-bottom:14px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b120f;position:relative;transition:opacity .35s,transform .35s var(--ease)}
+.tile canvas{display:block;width:100%}
+.tile .cap{padding:14px 16px 16px}
+.tile .cap h5{font-family:var(--disp);font-weight:500;font-size:17px;margin:8px 0 4px}
+.tile .cap p{font-size:13px;color:var(--mute)}
+.tile.dim{opacity:.13}
+.tile:hover{transform:translateY(-3px)}
+
+.sources{columns:2 380px;column-gap:40px;font-size:13.5px;color:var(--mute)}
+.sources li{margin:0 0 9px 18px;break-inside:avoid}
+.sources a{color:var(--sky);text-decoration:none}
+.sources a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);font-size:13px}
+
+@media (max-width:900px){
+  .cycle,.mixer,.tuner{grid-template-columns:1fr}
+  .principle,.effects{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .sec{padding:84px 0}
+}
+@media (max-width:560px){ .wrap,.hero-copy{padding:0 16px} .stats{grid-template-columns:1fr} .phase .row{grid-template-columns:1fr;gap:2px} }
+@media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav class="nav" aria-label="Sections">
+  <a href="#top" class="brand"><span class="ring-dot"></span><span><b>SOLR</b>SOUL</span><small>acoustics</small></a>
+  <div class="nav-links">
+    <a href="#cycle">Cycle</a><a href="#noise">Noise</a><a href="#concepts">Concepts</a><a href="#existing">Existing</a><a href="#mood">Moodboard</a><a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="eyebrow">Grown, tuned, returned</p>
+    <h1><b>SOLR</b><em>SOUL</em><span>acoustics</span></h1>
+    <p class="hero-sub">Sound materials that start as sunlight and end as soil. Grow them, tune them to the room, let the room listen back, then return them to the field. Softer cities, louder birds.</p>
+    <div class="hero-cta"><a class="pill gold" href="#cycle">See the cycle</a><a class="pill ghost" href="#noise">Why noise matters</a><a class="pill ghost" href="#mood">Moodboard</a></div>
+  </div>
+</header>
+
+<section class="sec" id="idea">
+  <div class="wrap">
+    <p class="eyebrow reveal">The idea</p>
+    <h2 class="reveal">Absorb where it hurts. <em>Reflect where it sings.</em></h2>
+    <p class="lede reveal">Most acoustic products are made once, glued up, and landfilled. SOLRSOUL Acoustics treats sound control as a crop with seasons. The goal isn't silence. It's a better balance: less engine and HVAC hum, more wind, water, voices and birds.</p>
+    <div class="principle">
+      <div class="pcard reveal"><div class="k">SOLAR</div><h3>Feedstock is sunlight</h3><p>Hemp, eelgrass, wood wool, cork, mycelium on farm waste. These are absorbers that photosynthesis already built, full of the open, porous structure that turns sound into a little heat.</p></div>
+      <div class="pcard reveal"><div class="k">SOUL</div><h3>Rooms that feel alive</h3><p>A dead-quiet room feels wrong too. Good diffusion keeps music and conversation warm. The aim is a room that sounds like people actually live there.</p></div>
+      <div class="pcard reveal"><div class="k">CYCLE</div><h3>Nothing ends as waste</h3><p>Every panel has a return path: compost, re-pulp, regrow, or become the next generation's substrate. Its placement is informed by listening, not guessing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="cycle">
+  <div class="wrap">
+    <p class="eyebrow reveal">The design cycle</p>
+    <h2 class="reveal">Eight phases, <em>one orbit.</em></h2>
+    <p class="lede reveal">Pick a phase. Switch between the absorb path (soak up energy) and the reflect path (scatter it, shape it, send it back). Each phase lists what exists today and what could come next.</p>
+    <div class="cycle-ctl reveal">
+      <div class="seg" id="pathSeg"><button class="on" data-p="absorb">Absorb path</button><button data-p="reflect">Reflect path</button></div>
+      <button class="pill ghost sm" id="cyclePlay">Auto-orbit</button>
+    </div>
+    <div class="cycle">
+      <svg id="cycleSvg" viewBox="-300 -300 600 600" role="img" aria-label="Circular design cycle with eight phases"></svg>
+      <div class="phase reveal" id="phase" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="noise">
+  <div class="wrap">
+    <p class="eyebrow reveal">Noise and the living world</p>
+    <h2 class="reveal">The city is <em>shouting over</em> the forest.</h2>
+    <p class="lede reveal">Soundscape ecologist Bernie Krause splits a soundscape into three layers. <b>Biophony</b> is sound made by living things, <b>geophony</b> is wind, water and weather, and <b>anthrophony</b> is us. In healthy habitats, animals divide the spectrum like an orchestra, each in its own frequency niche. Human noise is loud, low and constant, and it smears across those niches. Animals end up singing over it, shifting their pitch, or leaving.</p>
+    <div class="stats">
+      <div class="stat reveal"><div class="v">53<small> dB</small></div><p>The WHO's 2018 guideline for average road-traffic noise (L<sub>den</sub>). Many city streets run well above it.</p></div>
+      <div class="stat reveal"><div class="v">1 in 5</div><p>Europeans live with road-traffic noise at levels the European Environment Agency counts as harmful.</p></div>
+      <div class="stat reveal"><div class="v">↑ pitch</div><p>Great tits in noisy parts of cities sing higher minimum notes, so their songs clear the low traffic rumble (Slabbekoorn & Peet, 2003).</p></div>
+      <div class="stat reveal"><div class="v">2020</div><p>During the lockdown quiet, San Francisco's white-crowned sparrows sang lower-frequency, higher-performance songs when traffic noise fell (Derryberry et al., 2020).</p></div>
+    </div>
+
+    <div class="mixer reveal">
+      <div class="spec">
+        <canvas id="specCanvas" aria-label="A scrolling spectrogram of nature and city sound"></canvas>
+        <div class="axis"><span>10 kHz</span><span>4k</span><span>1k</span><span>250</span><span>60 Hz</span></div>
+        <div class="legend"><span><i style="background:var(--leaf)"></i>birds</span><span><i style="background:var(--sky)"></i>insects</span><span><i style="background:var(--teal)"></i>frogs</span><span><i style="background:#9aa6c9"></i>wind + water</span><span><i style="background:var(--coral)"></i>city</span></div>
+      </div>
+      <div class="mix-ctl">
+        <div><div class="readout" id="audible">—<small>of nature's calls still heard clearly</small></div></div>
+        <div class="meter"><i id="audMeter"></i></div>
+        <label>City noise <span id="cityV">55 dB</span><input type="range" id="city" min="30" max="85" value="55"></label>
+        <label>Nature activity <span id="bioV">dawn</span><input type="range" id="bio" min="0" max="100" value="70"></label>
+        <label class="toggle"><input type="checkbox" id="treat"> Add SOLRSOUL treatment: tuned absorbers that cut the low band and leave birdsong alone</label>
+        <label class="toggle"><input type="checkbox" id="adapt" checked> Birds shift pitch upward under noise</label>
+        <button class="pill ghost sm" id="listen" style="align-self:flex-start">Listen (synthesized)</button>
+        <p class="note">A simple model, not a recording. City noise piles up below about 2 kHz, and each call counts as heard if it clears the noise in its own frequency band.</p>
+      </div>
+    </div>
+
+    <div class="effects">
+      <div class="pcard reveal"><div class="k">MASKING</div><h3>Signals get buried</h3><p>When a call and the noise share a band, the call is masked. That costs animals mates, territory and predator warnings. Low-frequency singers, like many frogs, owls and doves, get hit first.</p></div>
+      <div class="pcard reveal"><div class="k">OCEANS</div><h3>The sea got loud too</h3><p>Shipping noise sits in the same low band as baleen whale calls. Shrinking a whale's "communication space" is now treated as a real ecological impact, not just a nuisance.</p></div>
+      <div class="pcard reveal"><div class="k">BODIES</div><h3>Humans pay too</h3><p>Long-term noise exposure is linked to disturbed sleep, stress and cardiovascular risk. Quieter streets aren't a luxury. They're public health.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="concepts">
+  <div class="wrap">
+    <p class="eyebrow reveal">Concepts</p>
+    <h2 class="reveal">Seven ideas, <em>each anchored in real research.</em></h2>
+    <p class="lede reveal">These are hypothetical, but each sits on top of something that already exists. The "bridges from" line names the research or product it grows out of.</p>
+    <div class="cgrid" id="concepts-grid"></div>
+
+    <div class="tuner reveal" id="tuner">
+      <div>
+        <p class="eyebrow">Try it: tune a grown resonator</p>
+        <h3>Helmholtz cell, mycelium-molded</h3>
+        <p class="small" style="margin-bottom:18px">A cavity with a neck absorbs one band strongly, like blowing over a bottle in reverse. Set the frequency by growing it into a mold of the right shape. Formula: f = (c / 2π) · √(S / (V · L<sub>eff</sub>)), with L<sub>eff</sub> ≈ L + 1.7r.</p>
+        <div class="freq" id="fOut">—</div>
+        <div class="band" id="fBand">—</div>
+        <label class="small">Neck radius <span id="rV" style="float:right"></span><input type="range" id="tr" min="2" max="20" value="6"></label><br>
+        <label class="small">Neck length <span id="lV" style="float:right"></span><input type="range" id="tl" min="2" max="60" value="12"></label><br>
+        <label class="small">Cavity volume <span id="vV" style="float:right"></span><input type="range" id="tv" min="10" max="3000" value="400"></label>
+      </div>
+      <svg id="tunerSvg" viewBox="0 0 400 300" aria-label="Diagram of the resonator"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="existing">
+  <div class="wrap">
+    <p class="eyebrow reveal">Already out there</p>
+    <h2 class="reveal">Companies and buildings <em>already doing it.</em></h2>
+    <p class="lede reveal">Bio-based and circular acoustic products are real and shipping. Their performance and carbon claims mostly come from the companies' own EPDs and test sheets, so they're worth verifying for a specific project.</p>
+    <div class="filters" id="xFilters"></div>
+    <div class="xgrid" id="xgrid"></div>
+
+    <p class="eyebrow reveal" style="margin-top:80px">Researchers at the intersection</p>
+    <h2 class="reveal" style="font-size:clamp(30px,3.6vw,46px)">The people to read, <em>and maybe email.</em></h2>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="mood">
+  <div class="wrap">
+    <p class="eyebrow reveal">Moodboard</p>
+    <h2 class="reveal">What exists, what's in the lab, <em>what could grow.</em></h2>
+    <p class="lede reveal">Generative studies of textures, structures and futures. Filter by how real each one is today.</p>
+    <div class="filters" id="mFilters">
+      <button class="on" data-f="all">All</button><button data-f="exists">Exists</button><button data-f="research">In research</button><button data-f="hypo">Hypothetical</button>
+    </div>
+    <div class="mood" id="moodGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <div class="wrap">
+    <p class="eyebrow">Sources and further reading</p>
+    <h2 style="font-size:clamp(28px,3vw,40px)">Where this comes from</h2>
+    <ul class="sources" id="srcList"></ul>
+  </div>
+</section>
+
+<footer><div class="wrap">SOLRSOUL Acoustics · a concept page, drafted Nov 2026. The concepts are speculative and the companies are real. Moodboard images are generated in code, with no outside imagery.</div></footer>
+
+<script>
+// ───────── data ─────────
+const PHASES = [
+  { k:'Grow', sun:'dawn · photosynthesis does the first draft',
+    absorb:{ p:'Cultivate porous, fibrous biomass: hemp, eelgrass, wood fiber, cork bark, or mycelium fed on agricultural and textile waste. Grow for open porosity, since sound loses energy by rubbing through tiny channels.',
+      now:'Mycelium panels from Mogu and Ecovative. Søuld harvests eelgrass that washes up on Danish coasts.', next:'Breed and select fibers for flow resistivity, not just yield. Grow absorbers on brownfield sites as part of soil remediation.' },
+    reflect:{ p:'Grow dense, stiff, dimensionally stable material for surfaces that scatter: timber, bamboo, earth, and biominerals.',
+      now:'Cross-laminated timber halls, rammed-earth walls, terracotta.', next:'Engineered living materials that biomineralize into hard, sculptable diffuser blanks.' } },
+  { k:'Harvest', sun:'morning · take only the surplus',
+    absorb:{ p:'Harvest residues and surplus instead of primary crops: stalks, shells, offcuts, seagrass wrack, post-consumer felt.',
+      now:'Recycled-PET felts from Autex and Kirei. Kvadrat\'s Really turns textile waste into boards.', next:'Regional "acoustic crop calendars" that line harvest windows up with building seasons.' },
+    reflect:{ p:'Reclaim dense material: demolition timber, broken tile, excavated clay from the build site itself.',
+      now:'Reclaimed-wood slat walls. Rammed earth made from site spoil.', next:'Site soil printed into diffusers, so a building\'s acoustics literally come from its own ground.' } },
+  { k:'Form', sun:'noon · the sun dries and sets',
+    absorb:{ p:'Shape it into panels, baffles and lattices. Grow mycelium in molds, felt fibers together, or bind wood wool with mineral.',
+      now:'BAUX and Troldtekt wood-wool panels. Mogu\'s Foresta system on a beech frame.', next:'Solar-dried, kiln-free forming. 3D-printed gyroid lattice molds that tune porosity layer by layer.' },
+    reflect:{ p:'Carve, cast or print geometry that scatters: quadratic-residue wells, curved fins, parametric relief.',
+      now:'The Elbphilharmonie\'s roughly 10,000 unique gypsum-fiber panels. RPG Acoustical\'s Schroeder diffusers.', next:'Diffuser wells whose fins are also solar louvers (see the Sunflower Wells concept).' } },
+  { k:'Tune', sun:'afternoon · fit the material to the room',
+    absorb:{ p:'Match the absorber to the noise problem. Porous layers handle mids and highs, and resonators and membranes handle low hum.',
+      now:'Helmholtz and membrane absorbers in studios. Microperforated panels.', next:'Grown resonator arrays, each cell molded to a measured noise peak (try the tuner below).' },
+    reflect:{ p:'Tune the scattering: well depths set the frequency band, and curvature sets the spread.',
+      now:'Schroeder\'s number-theory diffusers, extended by Trevor Cox and Peter D\'Antonio.', next:'Metamaterial surfaces that steer sound like a lens, built from bio-composites.' } },
+  { k:'Place', sun:'golden hour · install where it matters',
+    absorb:{ p:'Put absorption at the source and along the path, on ceilings, baffles, barriers and roadside berms, not as an afterthought.',
+      now:'Solar noise barriers on the Dutch A50 near Uden. Green walls and roofs.', next:'Street furniture that doubles as absorber, planter and solar canopy.' },
+    reflect:{ p:'Reflect to bring sound where it\'s wanted: stage shells, courtyard walls that hold birdsong, amphitheatre steps.',
+      now:'Concert-hall reflector clouds. Variable-acoustics rooms such as IRCAM\'s Espace de Projection.', next:'Courtyards shaped to amplify the dawn chorus for the people inside.' } },
+  { k:'Listen', sun:'dusk · the room reports back',
+    absorb:{ p:'Measure what actually happened. Low-power microphones log levels and spectra, and classify biophony, geophony and anthrophony.',
+      now:'MIT Media Lab Responsive Environments\' Tidmarsh observatory streamed a restored wetland\'s soundscape. Acoustic-index work in soundscape ecology.', next:'Every panel ships with a tiny solar-powered "ear" (privacy-preserving, no speech recording).' },
+    reflect:{ p:'Listen for liveliness, not just loudness: reverberation, clarity, and whether people stay and talk.',
+      now:'Room-acoustic metrics like RT60 and clarity. Soundwalk methods.', next:'Rooms that keep a diary of how they sounded across the seasons.' } },
+  { k:'Adapt', sun:'night · rearrange, retune, rotate',
+    absorb:{ p:'Move, flip or add panels based on the data. Use modular mounts, magnets and frames.',
+      now:'Foresta\'s magnetic nodes let you swap panels. Rotating variable-acoustics panels.', next:'Solar-powered facades that open to birdsong and close to traffic (see Breathing Facade).' },
+    reflect:{ p:'Retune reflection as uses change: lively for music, damped for lectures.',
+      now:'Motorized banners and periacoustic prisms in variable halls.', next:'Humidity-responsive bio-composites that stiffen and relax on their own.' } },
+  { k:'Return', sun:'before dawn · back to the field',
+    absorb:{ p:'End of life is designed in: compost the mycelium, re-pulp the fibers, send eelgrass back as second-generation board.',
+      now:'Søuld takes panels back for a second generation. Mycelium is compostable. Troldtekt is Cradle to Cradle certified.', next:'Spent panels become substrate for the next grow, closing the loop on the same site.' },
+    reflect:{ p:'Disassemble, reuse, or return the dense material to earth.',
+      now:'Timber reuse and material passports. Unfired earth returns to soil.', next:'Diffuser blanks that are pre-graded for a second life as furniture.' } },
+];
+
+const CONCEPTS = [
+  { id:'sunflower', name:'Sunflower Wells', tag:'hypo', mode:'reflect + harvest',
+    p:'A Schroeder diffuser whose dividing fins are thin bifacial PV louvers. Well depths follow a quadratic-residue sequence to scatter traffic noise, and the fins follow the sun. It works as a noise wall that makes power and doesn\'t bounce the roar straight back at the houses across the road.',
+    bridge:'Schroeder QRD diffusers; Dutch solar noise barriers (SONOB field test, A50 Uden)', loop:'Grow → Form → Place → Listen' },
+  { id:'resonator', name:'Grown Resonators', tag:'hypo', mode:'absorb · low frequency',
+    p:'Mycelium grown into honeycomb molds, where each cell is a Helmholtz resonator tuned to a measured hum: the HVAC at 120 Hz, the bus idling at 80 Hz. Retune it by regrowing it. At end of life it composts and the mold is reused.',
+    bridge:'Pelletier et al. mycelium absorbers (2013); classic Helmholtz resonators', loop:'Listen → Tune → Grow → Return' },
+  { id:'tide', name:'Tide Tiles', tag:'research', mode:'absorb · broadband',
+    p:'Seagrass and seaweed boards whose harvest is tied to marine restoration. Every square meter of ceiling funds a patch of meadow replanted offshore, where meadows store carbon and give fish a quiet nursery.',
+    bridge:'Søuld eelgrass panels (shipping now); seagrass restoration science', loop:'Harvest → Form → Return' },
+  { id:'facade', name:'Breathing Facade', tag:'hypo', mode:'responsive · absorb ⇄ reflect',
+    p:'Solar-powered louvers with an absorbent face and a reflective face. Sensors classify the soundscape outside, so the louvers close their soft side to a truck and open to a robin. The building becomes an instrument that edits the street.',
+    bridge:'MIT Media Lab Responsive Environments (sensor-rich spaces); IRCAM variable acoustics', loop:'Listen → Adapt → Listen' },
+  { id:'window', name:'Bird Window', tag:'hypo', mode:'selective transmission',
+    p:'Open-ring metamaterial vents tuned to block the low traffic band while passing 2–8 kHz birdsong and fresh air. You get ventilation without the motorway, and the dawn chorus still comes in.',
+    bridge:'Ghaffarivardavagh & Zhang open acoustic metamaterial (Boston University, 2019); urban birdsong studies', loop:'Tune → Place → Listen' },
+  { id:'seasonal', name:'Seasonal Room', tag:'hypo', mode:'material intelligence',
+    p:'A ceiling of water-responsive bio-composite (chitosan, cellulose, pectin). On dry, sunny days it tightens into a livelier, reflective surface for music and gatherings. In damp seasons it relaxes into a softer, absorbent one for focus and rest.',
+    bridge:'Mediated Matter\'s Aguahoja water-responsive biocomposites; hygromorph research', loop:'Adapt (passively, all year)' },
+  { id:'commons', name:'Listening Commons', tag:'research', mode:'the feedback layer',
+    p:'A neighborhood mesh of solar-powered mics that never record speech, only spectra and indices. It maps where biophony is losing to traffic, and the next season\'s grow is sent to those spots. It\'s a public map, so people can watch their block get quieter and birdier.',
+    bridge:'Tidmarsh Living Observatory (MIT Media Lab); soundscape ecology acoustic indices; Biophony-style sound maps', loop:'Listen → Grow → Place → Listen' },
+];
+
+const EXIST = [
+  { n:'Mogu · Foresta', w:'Italy', c:'bio', p:'Mycelium and upcycled-textile acoustic panels on a reusable beech frame with magnetic nodes. Developed with Arup; German Design Award 2022.', m:'mycelium + textile waste' },
+  { n:'Ecovative', w:'USA', c:'bio', p:'Pioneer of grown mycelium composites. Their researchers co-authored early work on mycelium acoustic absorbers.', m:'mycelium on agricultural by-products' },
+  { n:'Søuld', w:'Denmark', c:'bio', p:'Acoustic walls, baffles and fragment tiles made from eelgrass. Panels can be returned to become a second-generation product. Distributed by Spinneybeck and FilzFelt.', m:'eelgrass (seagrass)' },
+  { n:'BAUX', w:'Sweden', c:'bio', p:'Wood-wool acoustic panels and tiles made of wood fiber, water and cement, with strong graphic forms.', m:'wood wool' },
+  { n:'Troldtekt', w:'Denmark', c:'bio', p:'Wood-wool acoustic ceilings and walls, Cradle to Cradle certified.', m:'wood wool + cement' },
+  { n:'Hempitecture', w:'USA', c:'bio', p:'HempWool batts, a plant-fiber insulation that also absorbs sound in wall cavities.', m:'hemp fiber' },
+  { n:'Amorim Cork Composites', w:'Portugal', c:'bio', p:'Cork underlays and panels for impact and airborne sound. The bark is harvested without felling the tree.', m:'cork' },
+  { n:'Autex Acoustics', w:'New Zealand', c:'recycled', p:'Polyester acoustic panels and screens with high recycled-PET content.', m:'recycled PET' },
+  { n:'Kirei · EchoPanel', w:'USA', c:'recycled', p:'Acoustic panels made from recycled plastic bottles.', m:'recycled PET' },
+  { n:'Really (Kvadrat)', w:'Denmark', c:'recycled', p:'Solid boards made from end-of-life textiles, a model for turning acoustic felts back into material.', m:'textile waste' },
+  { n:'Heijmans · SONOB & A50', w:'Netherlands', c:'solar', p:'The SONOB field test (with TU/e, ECN and SEAC) trialled PV built into noise barriers. A roughly 400 m bifacial solar noise barrier was then built along the A50 near Uden.', m:'PV + noise barrier' },
+  { n:'Elbphilharmonie "White Skin"', w:'Germany', c:'reflect', p:'About 10,000 individually milled gypsum-fiber panels diffuse sound in the Grand Hall. Acoustics by Yasuhisa Toyota.', m:'parametric diffusion' },
+  { n:'RPG Acoustical', w:'USA', c:'reflect', p:'Peter D\'Antonio\'s company commercialized Schroeder-style number-theory diffusers.', m:'diffusers' },
+  { n:'IRCAM · Espace de Projection', w:'France', c:'reflect', p:'A hall with variable acoustics. Rotating panels change surfaces between absorbent, reflective and diffusive.', m:'variable acoustics' },
+];
+
+const PEOPLE = [
+  { n:'Bernie Krause', a:'Soundscape ecologist, Wild Sanctuary', p:'Coined biophony, geophony and anthrophony, and proposed the acoustic niche idea. Author of The Great Animal Orchestra.' },
+  { n:'Bryan Pijanowski', a:'Purdue University', p:'Co-founded soundscape ecology as a field, with acoustic monitoring of whole landscapes.' },
+  { n:'Hans Slabbekoorn', a:'Leiden University', p:'Birdsong and noise: how urban birds shift pitch to get past traffic, and what that costs them.' },
+  { n:'Elizabeth Derryberry', a:'University of Tennessee', p:'Showed how sparrows\' songs changed during the 2020 quiet. Work on noise and animal communication.' },
+  { n:'Umberto Berardi', a:'Toronto Metropolitan University', p:'Acoustic characterization of natural fibers (kenaf, hemp, coconut and more) as sustainable absorbers.' },
+  { n:'Elise Elsacker', a:'Biofabrication researcher', p:'Mycelium-based building materials: how growth substrates and processing shape their properties.' },
+  { n:'Trevor Cox', a:'University of Salford', p:'Acoustic absorbers and diffusers, written with Peter D\'Antonio. Public-facing acoustics.' },
+  { n:'Manfred Schroeder', a:'Göttingen / Bell Labs (1926–2009)', p:'Maximum-length-sequence diffusers (1975) and the reflection phase gratings behind quadratic-residue diffusers (1979), the basis for "reflect where it sings".' },
+  { n:'Xin Zhang & Reza Ghaffarivardavagh', a:'Boston University', p:'An open, airflow-permitting metamaterial ring that blocked sound at a single target frequency in a lab test (a patent summary reports about 94% reflected at 460 Hz; check the paper).' },
+  { n:'Steven Cummer', a:'Duke University', p:'Acoustic metamaterials: cloaks, lenses and structures that steer sound in unusual ways.' },
+  { n:'Timothy Van Renterghem', a:'Ghent University', p:'Vegetation, green roofs and barriers as tools for reducing road-traffic noise.' },
+  { n:'Joe Paradiso & Responsive Environments', a:'MIT Media Lab', p:'Sensor-rich environments, including the Tidmarsh Living Observatory (a sensed, streamed restored wetland) and DoppelLab.' },
+  { n:'Neri Oxman & Mediated Matter', a:'formerly MIT Media Lab; now OXMAN', p:'Aguahoja, water-responsive biocomposites that decompose by design, a template for seasonal, returnable materials.' },
+  { n:'Asier Marzo & Bruce Drinkwater', a:'UPNA / University of Bristol', p:'Acoustic holograms and levitation: shaping sound fields with arrays instead of walls.' },
+];
+
+const MOOD = [
+  { t:'Phyllotaxis diffuser', tag:'hypo', d:'Sunflower seed spirals as well positions. A golden-angle diffuser.', draw:'phyllo', h:1 },
+  { t:'Mycelium network', tag:'exists', d:'Hyphae knit farm waste into a porous, compostable absorber.', draw:'myco', h:1.25 },
+  { t:'QRD wells', tag:'exists', d:'Schroeder\'s quadratic-residue depths, number theory you can hear.', draw:'qrd', h:.8 },
+  { t:'Eelgrass mat', tag:'exists', d:'Seagrass ribbons, mineral-rich and naturally springy.', draw:'eel', h:1.1 },
+  { t:'Gyroid lattice', tag:'research', d:'Triply periodic surfaces printed as tunable porous absorbers.', draw:'gyroid', h:1 },
+  { t:'Interference garden', tag:'hypo', d:'Planting rows spaced at half-wavelengths to cancel road hum.', draw:'waves', h:.9 },
+  { t:'Wood wool', tag:'exists', d:'Shaved fibers and mineral binder: rough, warm and breathable.', draw:'wool', h:1 },
+  { t:'Cork cells', tag:'exists', d:'Honeycomb of sealed bark cells. Harvested, never felled.', draw:'cork', h:.85 },
+  { t:'Resonator honeycomb', tag:'hypo', d:'Grown Helmholtz cells, each tuned to a measured hum.', draw:'hex', h:1.05 },
+  { t:'Dawn chorus spectrogram', tag:'research', d:'Birds sorting themselves into frequency niches before sunrise.', draw:'spectro', h:.75 },
+  { t:'PV louver wall', tag:'research', d:'Bifacial panels stacked as a highway noise barrier.', draw:'louver', h:1.15 },
+  { t:'Breathing facade', tag:'hypo', d:'Tiles flip between soft and hard faces with the street.', draw:'flip', h:1 },
+  { t:'Open ring silencer', tag:'research', d:'A helical metamaterial ring that blocks sound but not air.', draw:'ring', h:.9 },
+  { t:'Rammed earth reflector', tag:'exists', d:'Strata of site soil: dense, warm-sounding and returnable.', draw:'strata', h:1.2 },
+  { t:'Listening commons map', tag:'hypo', d:'Glowing nodes where biophony is winning or losing.', draw:'map', h:1 },
+  { t:'Chitosan skin', tag:'research', d:'A water-responsive biopolymer that curls and relaxes with the humidity.', draw:'skin', h:.95 },
+];
+
+const SOURCES = [
+  ['WHO Environmental Noise Guidelines for the European Region (2018)','https://www.who.int/europe/publications/i/item/9789289053563'],
+  ['European Environment Agency, Environmental noise in Europe','https://www.eea.europa.eu/en/topics/in-depth/noise'],
+  ['Krause, B. The Great Animal Orchestra (2012); biophony, geophony, anthrophony','https://www.wildsanctuary.com/'],
+  ['Pijanowski et al. (2011) Soundscape Ecology: the science of sound in the landscape, BioScience','https://doi.org/10.1525/bio.2011.61.3.6'],
+  ['Slabbekoorn & Peet (2003) Birds sing at a higher pitch in urban noise, Nature','https://doi.org/10.1038/424267a'],
+  ['Derryberry et al. (2020) Singing in a silent spring, Science','https://doi.org/10.1126/science.abd5777'],
+  ['Pelletier et al. (2013) An evaluation study of mycelium based acoustic absorbers grown on agricultural by-product substrates, Industrial Crops and Products 51','https://doi.org/10.1016/j.indcrop.2013.09.008'],
+  ['Berardi & Iannace (2015) Acoustic characterization of natural fibers, Building and Environment','https://doi.org/10.1016/j.buildenv.2015.05.029'],
+  ['Ghaffarivardavagh, Zhang et al. (2019) Ultra-open acoustic metamaterial silencer, Physical Review B','https://doi.org/10.1103/PhysRevB.99.024302'],
+  ['Cox & D\'Antonio, Acoustic Absorbers and Diffusers (3rd ed.)','https://www.routledge.com/Acoustic-Absorbers-and-Diffusers-Theory-Design-and-Application/Cox-DAntonio/p/book/9781498740999'],
+  ['Mogu · Foresta acoustic system','https://mogu.bio/foresta-acoustic-system-press-release-the-new-solution-for-workplaces/'],
+  ['Arup · Foresta project','https://www.arup.com/projects/foresta-acoustic-panel-system'],
+  ['Spinneybeck · Søuld eelgrass panels (MillerKnoll release)','https://news.millerknoll.com/2024-06-17-Sound-Sustainability-Spinneybeck-Launches-S-uld-Eelgrass-Acoustic-Panels'],
+  ['Søuld','https://www.sould.dk/'],
+  ['Heijmans · What about solar highways (A50 solar noise barrier)','https://www.heijmans.nl/en/stories/what-about-solar-highways/'],
+  ['pv magazine · Netherlands solar highway noise barriers','https://www.pv-magazine.com/?p=17998'],
+  ['MIT Media Lab · Responsive Environments','https://www.media.mit.edu/groups/responsive-environments/overview/'],
+  ['Tidmarsh Living Observatory','https://tidmarsh.media.mit.edu/'],
+  ['MIT Media Lab · Aguahoja (Mediated Matter)','https://www.media.mit.edu/projects/aguahoja/overview/'],
+  ['BAUX','https://www.baux.se/'], ['Troldtekt','https://www.troldtekt.com/'], ['Ecovative','https://www.ecovative.com/'],
+];
+
+// ───────── helpers ─────────
+const $ = s => document.querySelector(s);
+const C = { gold:'#f0c25e', amber:'#e9a53f', leaf:'#8fd18a', teal:'#5fc0a0', sky:'#9bd3e6', coral:'#ef8a72', plum:'#b99be6', ink:'#efe9d8', bg:'#0b120f' };
+const tagName = { exists:'Exists', research:'In research', hypo:'Hypothetical' };
+const tagCls = { exists:'t-exists', research:'t-research', hypo:'t-hypo' };
+function rng(seed){ let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function fitCanvas(cv, h){ const dpr = Math.min(devicePixelRatio || 1, 2); const w = cv.clientWidth || 300; cv.width = w * dpr; cv.height = h * dpr; const x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return [x, w, h]; }
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+function watch(){ document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el)); }
+
+// ───────── hero: sun + rings + wave lines ─────────
+(function hero(){
+  const cv = $('#heroCanvas'); let x, w, h, t = 0, vis = true;
+  function size(){ const dpr = Math.min(devicePixelRatio||1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w*dpr; cv.height = h*dpr; x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
+  function frame(){
+    requestAnimationFrame(frame); if (!vis) return; t += reduce ? 0 : 0.006;
+    x.clearRect(0,0,w,h);
+    const cx = w * (w > 900 ? .72 : .5), cy = h * (w > 900 ? .46 : .3);
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w,h)*.55);
+    g.addColorStop(0,'rgba(255,226,150,.35)'); g.addColorStop(.25,'rgba(240,194,94,.12)'); g.addColorStop(1,'rgba(10,15,13,0)');
+    x.fillStyle = g; x.fillRect(0,0,w,h);
+    // rings: sound spreading from a sun, some absorbed (fading leaf) some reflected (gold)
+    for (let i = 0; i < 14; i++){
+      const r = ((i / 14 + t * .5) % 1) * Math.min(w,h) * .62 + 30;
+      const a = 1 - r / (Math.min(w,h)*.65);
+      x.beginPath();
+      for (let k = 0; k <= 160; k++){
+        const th = k / 160 * Math.PI * 2;
+        const wob = Math.sin(th * 7 + t * 4 + i) * 3 * a + Math.sin(th * 13 - t * 3) * 1.5;
+        const px = cx + Math.cos(th) * (r + wob), py = cy + Math.sin(th) * (r + wob);
+        k ? x.lineTo(px, py) : x.moveTo(px, py);
+      }
+      x.strokeStyle = i % 3 === 0 ? `rgba(143,209,138,${a*.35})` : `rgba(240,194,94,${a*.28})`;
+      x.lineWidth = 1.2; x.stroke();
+    }
+    x.beginPath(); x.arc(cx, cy, 26, 0, Math.PI*2); x.fillStyle = '#ffe3a0'; x.shadowColor = C.gold; x.shadowBlur = 40; x.fill(); x.shadowBlur = 0;
+    // grass/fiber strands at bottom, swaying
+    const R = rng(7);
+    for (let i = 0; i < 140; i++){
+      const bx = R() * w, bh = 40 + R() * 120, sway = Math.sin(t * 3 + bx * .01) * 14;
+      x.beginPath(); x.moveTo(bx, h); x.quadraticCurveTo(bx + sway * .4, h - bh * .5, bx + sway, h - bh);
+      x.strokeStyle = `rgba(${R()>.5?'143,209,138':'95,192,160'},${.15 + R()*.2})`; x.lineWidth = 1; x.stroke();
+    }
+  }
+  frame();
+})();
+
+// ───────── cycle ─────────
+(function cycle(){
+  const svg = $('#cycleSvg'); let path = 'absorb', cur = 0, auto = null;
+  const R = 210, N = PHASES.length;
+  let html = `<defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#f0c25e"/><stop offset="1" stop-color="#f0c25e" stop-opacity="0"/></radialGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L9 5 L0 9z" fill="#6f7d6e"/></marker></defs>`;
+  html += `<circle r="${R}" fill="none" stroke="rgba(239,233,216,.12)" stroke-width="1.5" stroke-dasharray="3 6"/>`;
+  for (let i = 0; i < N; i++){
+    const a0 = (i / N) * Math.PI * 2 - Math.PI/2 + 0.2, a1 = ((i+1) / N) * Math.PI * 2 - Math.PI/2 - 0.2;
+    html += `<path d="M${Math.cos(a0)*R} ${Math.sin(a0)*R} A${R} ${R} 0 0 1 ${Math.cos(a1)*R} ${Math.sin(a1)*R}" fill="none" stroke="#6f7d6e" stroke-width="1.5" marker-end="url(#arr)"/>`;
+  }
+  html += `<g id="sunCore"><circle r="70" fill="url(#sunG)" opacity=".55"/><circle r="34" fill="#f0c25e"/><text y="5" style="font-family:Goldman;font-size:13px;fill:#1b2118;font-weight:700">SOLR</text></g>`;
+  html += `<g id="orbitRay"><line x1="0" y1="0" x2="0" y2="${-R+38}" stroke="#f0c25e" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/></g>`;
+  PHASES.forEach((ph, i) => {
+    const a = (i / N) * Math.PI * 2 - Math.PI/2, px = Math.cos(a) * R, py = Math.sin(a) * R;
+    html += `<g class="node" data-i="${i}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)})" tabindex="0" role="button" aria-label="${ph.k}"><circle class="b" r="40"/><text class="n" y="-8">${String(i+1).padStart(2,'0')}</text><text y="10">${ph.k}</text></g>`;
+  });
+  svg.innerHTML = html;
+  function show(i){
+    cur = i; const ph = PHASES[i], d = ph[path];
+    svg.querySelectorAll('.node').forEach(n => n.classList.toggle('on', +n.dataset.i === i));
+    svg.querySelector('#orbitRay').setAttribute('transform', `rotate(${i / N * 360})`);
+    $('#phase').innerHTML = `<div class="no">PHASE ${String(i+1).padStart(2,'0')} · ${path.toUpperCase()} PATH</div><h3>${ph.k}</h3><div class="sun">${ph.sun}</div><p>${d.p}</p>
+      <div class="rows"><div class="row"><b>Exists now</b><span>${d.now}</span></div><div class="row"><b>Could be</b><span>${d.next}</span></div></div>`;
+  }
+  svg.addEventListener('click', e => { const n = e.target.closest('.node'); if (n){ stop(); show(+n.dataset.i); } });
+  svg.addEventListener('keydown', e => { const n = e.target.closest('.node'); if (n && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); stop(); show(+n.dataset.i); } });
+  $('#pathSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; path = b.dataset.p; $('#pathSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); show(cur); });
+  function stop(){ if (auto){ clearInterval(auto); auto = null; $('#cyclePlay').textContent = 'Auto-orbit'; } }
+  $('#cyclePlay').onclick = () => { if (auto) return stop(); auto = setInterval(() => show((cur + 1) % N), 3200); $('#cyclePlay').textContent = 'Stop'; };
+  show(0);
+})();
+
+// ───────── noise mixer (spectrogram model) ─────────
+(function mixer(){
+  const cv = $('#specCanvas'); let x, w, h, vis = false;
+  const fMin = 60, fMax = 10000, lmin = Math.log(fMin), lmax = Math.log(fMax);
+  const yOf = f => h - (Math.log(f) - lmin) / (lmax - lmin) * h;
+  function size(){ const dpr = Math.min(devicePixelRatio||1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w*dpr; cv.height = h*dpr; x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.fillStyle = '#070b09'; x.fillRect(0,0,w,h); }
+  size(); new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
+  const S = { city:55, bio:70, treat:false, adapt:true };
+  // noise level (dB) at frequency f: city noise is pink-ish, piled below 2k
+  function noiseAt(f){
+    const base = 28 + Math.sin(Math.log(f) * 3) * 1.5;                          // geophony floor
+    const lowShape = 1 / (1 + Math.pow(f / 900, 2.2));                          // city energy mostly below ~1-2k
+    let city = S.city * (0.55 + 0.45 * lowShape) - 4;
+    if (S.treat) city -= 14 * (1 / (1 + Math.pow(f / 1200, 3)));                // tuned absorbers cut the low band
+    return Math.max(base, city);
+  }
+  // species: freq band (Hz), level dB, rhythm
+  const SPECIES = [
+    { k:'bird', col:C.leaf, f0:1800, f1:6500, lvl:60, rate:1.1, shift:true },
+    { k:'bird', col:'#b6e3a8', f0:3500, f1:8000, lvl:58, rate:.8, shift:true },
+    { k:'dove', col:'#c9e6b3', f0:450, f1:700, lvl:56, rate:.35, shift:false },
+    { k:'insect', col:C.sky, f0:4500, f1:5200, lvl:50, rate:2.5, shift:false },
+    { k:'frog', col:C.teal, f0:800, f1:1400, lvl:60, rate:.9, shift:false },
+  ];
+  let events = [], tAcc = 0, heard = 0, total = 0, hist = [];
+  function spawn(){
+    const activity = S.bio / 100;
+    SPECIES.forEach(sp => {
+      if (Math.random() < sp.rate * activity * 0.06){
+        let f0 = sp.f0, f1 = sp.f1;
+        const exc = Math.max(0, S.city - 50);
+        if (S.adapt && sp.shift){ f0 *= 1 + exc * 0.008; f1 *= 1 + exc * 0.004; }      // Lombard / pitch shift
+        const lvl = sp.lvl + (S.adapt && sp.shift ? exc * 0.25 : 0);
+        const fc = f0 + Math.random() * (f1 - f0);
+        const ok = lvl - noiseAt(fc) > 6;
+        total++; if (ok) heard++;
+        hist.push(ok ? 1 : 0); if (hist.length > 80) hist.shift();
+        events.push({ sp, fc, f0, f1, ok, life: sp.k === 'insect' ? 40 : sp.k === 'frog' ? 10 : 16, age:0, sweep: sp.k === 'bird' ? (Math.random()*2-1) : 0 });
+        if (audio.on) audio.call(sp.k, fc, ok);
+      }
+    });
+  }
+  function draw(){
+    // scroll left
+    const dpr = cv.width / w;
+    x.drawImage(cv, 2*dpr, 0, cv.width - 2*dpr, cv.height, 0, 0, w - 2, h);
+    const col = w - 2;
+    // column: noise + geophony
+    for (let y = 0; y < h; y += 2){
+      const f = Math.exp(lmin + (1 - y / h) * (lmax - lmin));
+      const n = noiseAt(f);
+      const city = Math.max(0, (n - 30) / 55);
+      const wind = 0.12 + 0.06 * Math.sin(performance.now() / 900 + y * .03);
+      const r = 20 + city * 200 + wind * 40, g = 25 + city * 90 + wind * 50, b = 30 + city * 70 + wind * 80;
+      x.fillStyle = `rgb(${r|0},${g|0},${b|0})`; x.fillRect(col, y, 2, 2);
+    }
+    for (const e of events){
+      const f = e.fc * (1 + e.sweep * 0.25 * Math.sin(e.age / e.life * Math.PI));
+      const y = yOf(f);
+      x.fillStyle = e.ok ? e.sp.col : 'rgba(239,233,216,.18)';
+      x.fillRect(col, y - 1.5, 2, e.sp.k === 'insect' ? 2 : 3);
+      if (e.sp.k === 'frog' && e.ok){ x.fillRect(col, yOf(f*2) - 1, 2, 2); }
+      e.age++;
+    }
+    events = events.filter(e => e.age < e.life);
+  }
+  function update(){
+    $('#cityV').textContent = S.city + ' dB';
+    $('#bioV').textContent = S.bio < 20 ? 'quiet night' : S.bio < 50 ? 'midday' : S.bio < 85 ? 'dawn' : 'peak chorus';
+  }
+  function readout(){
+    // analytical estimate across species so it responds instantly
+    let ok = 0, n = 0;
+    SPECIES.forEach(sp => {
+      const exc = Math.max(0, S.city - 50);
+      for (let i = 0; i < 12; i++){
+        let f0 = sp.f0, f1 = sp.f1;
+        if (S.adapt && sp.shift){ f0 *= 1 + exc * 0.008; f1 *= 1 + exc * 0.004; }
+        const fc = f0 + (i / 11) * (f1 - f0);
+        const lvl = sp.lvl + (S.adapt && sp.shift ? exc * 0.25 : 0);
+        n++; if (lvl - noiseAt(fc) > 6) ok++;
+      }
+    });
+    const pct = Math.round(ok / n * 100);
+    $('#audible').firstChild.nodeValue = pct + '%';
+    $('#audible').style.color = pct > 70 ? C.leaf : pct > 40 ? C.gold : C.coral;
+    $('#audMeter').style.width = pct + '%';
+  }
+  ['city','bio'].forEach(id => $('#'+id).addEventListener('input', e => { S[id] = +e.target.value; update(); readout(); audio.set(); }));
+  $('#treat').addEventListener('change', e => { S.treat = e.target.checked; readout(); audio.set(); });
+  $('#adapt').addEventListener('change', e => { S.adapt = e.target.checked; readout(); });
+  update(); readout();
+  let last = 0;
+  function loop(now){ requestAnimationFrame(loop); if (!vis || now - last < 33) return; last = now; spawn(); draw(); }
+  requestAnimationFrame(loop);
+
+  // ── optional synthesized audio ──
+  const audio = { on:false, ctx:null, cityGain:null, lp:null,
+    start(){
+      const ctx = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      let lastV = 0; for (let i = 0; i < len; i++){ const wv = Math.random()*2-1; lastV = (lastV + 0.02*wv) / 1.02; d[i] = lastV * 3.5; }   // brown noise
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 1800;
+      this.cityGain = ctx.createGain(); this.master = ctx.createGain(); this.master.gain.value = 0.5;
+      src.connect(this.lp).connect(this.cityGain).connect(this.master).connect(ctx.destination); src.start();
+      this.on = true; this.set();
+    },
+    set(){
+      if (!this.on) return; const t = this.ctx.currentTime;
+      const g = Math.pow(10, (S.city - 85) / 28) * (S.treat ? 0.35 : 1);
+      this.cityGain.gain.setTargetAtTime(g, t, .2);
+      this.lp.frequency.setTargetAtTime(S.treat ? 700 : 1800, t, .2);
+    },
+    call(kind, fc, ok){
+      const ctx = this.ctx, t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      const vol = (ok ? 0.06 : 0.02);
+      if (kind === 'bird'){ o.type = 'sine'; o.frequency.setValueAtTime(fc, t); o.frequency.exponentialRampToValueAtTime(fc * (Math.random() > .5 ? 1.4 : .7), t + .12);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .14); o.start(t); o.stop(t + .16); }
+      else if (kind === 'insect'){ o.type = 'triangle'; o.frequency.value = fc; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * .35, t + .02); g.gain.linearRampToValueAtTime(0, t + .25); o.start(t); o.stop(t + .26); }
+      else { o.type = 'sine'; o.frequency.value = Math.min(fc, 900) * .5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * 1.5, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + (kind === 'dove' ? .4 : .18)); o.start(t); o.stop(t + .45); }
+      o.connect(g).connect(this.master);
+    },
+    toggle(){
+      if (!this.ctx){ this.start(); return true; }
+      if (this.ctx.state === 'running'){ this.ctx.suspend(); this.on = false; return false; }
+      this.ctx.resume(); this.on = true; this.set(); return true;
+    }
+  };
+  $('#listen').onclick = () => { const on = audio.toggle(); $('#listen').textContent = on ? 'Mute' : 'Listen (synthesized)'; };
+})();
+
+// ───────── concept cards ─────────
+const ART = {};
+ART.sunflower = (x, w, h, t) => { const n = 11, seq = [0,1,4,9,5,3,3,5,9,4,1]; const ww = w / n;
+  for (let i = 0; i < n; i++){ const d = seq[i] / 9; x.fillStyle = `rgba(240,194,94,${.12 + d*.35})`; x.fillRect(i*ww+2, 20, ww-4, (h-50) * (.25 + d*.75));
+    x.save(); x.translate(i*ww, 20); x.rotate(Math.sin(t*.6)*.15); x.fillStyle = '#2b4a6b'; x.fillRect(-1.5, 0, 3, h-40); x.restore(); }
+  x.beginPath(); x.arc(w*.85, 18, 10, 0, 7); x.fillStyle = '#ffe3a0'; x.fill(); };
+ART.resonator = (x, w, h, t) => { const r = 16; for (let row = 0; row < 8; row++) for (let c = 0; c < 14; c++){ const cx = c * r * 1.75 + (row % 2) * r * .87 + 10, cy = row * r * 1.5 + 12; if (cx > w + r) continue;
+  const p = .5 + .5 * Math.sin(t * 2 + c * .7 + row * .5); x.beginPath(); for (let k = 0; k < 6; k++){ const a = k / 6 * Math.PI * 2 + Math.PI/6; x.lineTo(cx + Math.cos(a)*r*.92, cy + Math.sin(a)*r*.92); } x.closePath();
+  x.fillStyle = `rgba(185,155,230,${.06 + p*.18})`; x.fill(); x.strokeStyle = 'rgba(239,233,216,.25)'; x.stroke(); x.beginPath(); x.arc(cx, cy, 2.5, 0, 7); x.fillStyle = C.gold; x.fill(); } };
+ART.tide = (x, w, h, t) => { for (let i = 0; i < 70; i++){ const bx = (i / 70) * w + Math.sin(i) * 4; x.beginPath(); x.moveTo(bx, h); for (let k = 1; k <= 20; k++){ const yy = h - k * (h/22); x.lineTo(bx + Math.sin(k * .4 + t * 1.5 + i * .3) * k * .9, yy); }
+  x.strokeStyle = `rgba(${i%2?'95,192,160':'143,209,138'},.5)`; x.lineWidth = 2; x.stroke(); } x.fillStyle = 'rgba(155,211,230,.08)'; x.fillRect(0,0,w,h); };
+ART.facade = (x, w, h, t) => { const n = 12, m = 5; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++){ const cx = (i + .5) * w / n, cy = (j + .5) * h / m; const ph = Math.sin(t * 1.3 - i * .5 + j * .3);
+  const sx = Math.abs(ph) * (w / n) * .42; x.fillStyle = ph > 0 ? 'rgba(143,209,138,.55)' : 'rgba(240,194,94,.55)'; x.fillRect(cx - sx, cy - h/m*.38, sx*2, h/m*.76); } };
+ART.window = (x, w, h, t) => { const cx = w/2, cy = h/2; for (let i = 0; i < 6; i++){ x.beginPath(); for (let k = 0; k <= 60; k++){ const a = k/60 * Math.PI * 1.6 + i * Math.PI / 3 + t * .4; const r = 30 + k * .7; x.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r * .9); } x.strokeStyle = 'rgba(155,211,230,.55)'; x.lineWidth = 2; x.stroke(); }
+  x.beginPath(); x.arc(cx, cy, 24, 0, 7); x.strokeStyle = C.gold; x.stroke();
+  for (let i = 0; i < 4; i++){ const yy = cy - 30 + i * 20; x.beginPath(); for (let xx = 0; xx < w*.3; xx++) x.lineTo(xx, yy + Math.sin(xx * .05 + t * 3) * 10); x.strokeStyle = 'rgba(239,138,114,.6)'; x.stroke(); }
+  for (let i = 0; i < 3; i++){ const yy = cy - 20 + i * 20; x.beginPath(); for (let xx = 0; xx < w; xx += 1) x.lineTo(xx, yy + Math.sin(xx * .35 + t * 6) * 3); x.strokeStyle = 'rgba(143,209,138,.55)'; x.lineWidth = 1; x.stroke(); } };
+ART.seasonal = (x, w, h, t) => { const s = .5 + .5 * Math.sin(t * .5); for (let i = 0; i < 9; i++){ x.beginPath(); for (let xx = 0; xx <= w; xx += 4){ const yy = 20 + i * 16 + Math.sin(xx * .03 + i) * (2 + s * 10); x.lineTo(xx, yy); }
+  x.strokeStyle = `rgba(${s > .5 ? '240,194,94' : '95,192,160'},${.25 + i*.05})`; x.lineWidth = 3; x.stroke(); } x.fillStyle = C.ink; x.font = '11px Manrope'; x.fillText(s > .5 ? 'dry · lively' : 'humid · soft', 10, h - 10); };
+ART.commons = (x, w, h, t) => { const R = rng(3); const pts = Array.from({length:22}, () => [R()*w, R()*h, R()]);
+  x.strokeStyle = 'rgba(239,233,216,.08)'; for (const a of pts) for (const b of pts){ const d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (d < 70){ x.beginPath(); x.moveTo(a[0],a[1]); x.lineTo(b[0],b[1]); x.stroke(); } }
+  for (const p of pts){ const pulse = .5 + .5 * Math.sin(t * 2 + p[2] * 9); const good = p[2] > .4; x.beginPath(); x.arc(p[0], p[1], 3 + pulse * 6, 0, 7); x.fillStyle = good ? `rgba(143,209,138,${.2+pulse*.4})` : `rgba(239,138,114,${.2+pulse*.4})`; x.fill(); } };
+
+(function concepts(){
+  const g = $('#concepts-grid');
+  g.innerHTML = CONCEPTS.map(c => `<article class="concept reveal"><canvas data-art="${c.id}"></canvas><div class="body">
+    <div class="meta"><span class="tag ${tagCls[c.tag]}">${tagName[c.tag]}</span><span class="mode">${c.mode}</span></div>
+    <h3>${c.name}</h3><p>${c.p}</p><div class="loop">Cycle: ${c.loop}</div><div class="bridge"><b>Bridges from</b> · ${c.bridge}</div></div></article>`).join('');
+  const cvs = [...g.querySelectorAll('canvas')]; const live = new Set();
+  const ob = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+  cvs.forEach(c => ob.observe(c));
+  let t = 0;
+  function frame(){ requestAnimationFrame(frame); t += reduce ? 0 : .016;
+    for (const cv of live){ const [x, w, h] = cv._ctx && cv._w === cv.clientWidth ? cv._ctx : (cv._ctx = fitCanvas(cv, 170), cv._w = cv.clientWidth, cv._ctx); x.fillStyle = C.bg; x.fillRect(0,0,w,h); ART[cv.dataset.art](x, w, h, t); } }
+  frame();
+})();
+
+// ───────── tuner ─────────
+(function tuner(){
+  const svg = $('#tunerSvg');
+  function band(f){
+    if (f < 90) return 'Engine idle and subway rumble: hard to stop, and the reason resonators exist';
+    if (f < 160) return 'Mains and HVAC hum (100 to 120 Hz): the drone of buildings';
+    if (f < 500) return 'Traffic rumble and heavy footfall: the low end of the city';
+    if (f < 1200) return 'Tire noise and the body of speech: where road noise peaks';
+    if (f < 2000) return 'Voice clarity range: careful, absorbing here deadens conversation';
+    return 'Birdsong territory: this is the band to leave open';
+  }
+  function upd(){
+    const r = +$('#tr').value / 1000, L = +$('#tl').value / 1000, V = +$('#tv').value / 1e6;
+    const S = Math.PI * r * r, Le = L + 1.7 * r, c = 343;
+    const f = c / (2 * Math.PI) * Math.sqrt(S / (V * Le));
+    $('#rV').textContent = (r*1000).toFixed(0) + ' mm'; $('#lV').textContent = (L*1000).toFixed(0) + ' mm'; $('#vV').textContent = (V*1e6).toFixed(0) + ' cm³';
+    $('#fOut').innerHTML = (f >= 1000 ? (f/1000).toFixed(2) + '<small> kHz</small>' : Math.round(f) + '<small> Hz</small>');
+    $('#fBand').textContent = band(f);
+    // draw: cavity size ~ cube root of V, neck by r/L
+    const side = 60 + Math.cbrt(V * 1e6) * 7.5, nr = 4 + r * 1000 * 2.2, nl = 8 + L * 1000 * 2.2;
+    const cx = 200, base = 285, top = base - side;
+    const myc = Array.from({length:40}, (_, i) => { const R = rng(i+1); const a = R()*6.28, rr = R(); return `<circle cx="${cx + Math.cos(a)*side*.45*rr}" cy="${top + side/2 + Math.sin(a)*side*.42*rr}" r="${1+R()*2}" fill="rgba(239,233,216,.12)"/>`; }).join('');
+    svg.innerHTML = `<rect x="${cx - side/2 - 16}" y="${Math.max(10, top - nl - 6)}" width="${side + 32}" height="${base - Math.max(10, top - nl - 6) + 6}" rx="22" fill="rgba(143,209,138,.10)" stroke="rgba(143,209,138,.4)"/>
+      <rect x="${cx - side/2}" y="${top}" width="${side}" height="${side - 6}" rx="${Math.min(30, side/4)}" fill="#0b120f" stroke="rgba(239,233,216,.25)"/>
+      ${myc}
+      <rect x="${cx - nr}" y="${top - nl}" width="${nr*2}" height="${nl + 4}" fill="#0b120f" stroke="rgba(240,194,94,.8)"/>
+      <path d="M${cx - 60} ${top - nl - 22} q 15 -10 30 0 t 30 0 t 30 0 t 30 0" fill="none" stroke="${C.coral}" stroke-width="2"/>
+      <text x="${cx}" y="${top + side/2}" text-anchor="middle" fill="${C.gold}" font-family="Goldman" font-size="13">air spring</text>
+      <text x="${cx + nr + 8}" y="${top - nl/2 + 4}" fill="${C.mute || '#a7b3a4'}" font-family="Manrope" font-size="11">air plug</text>`;
+  }
+  ['tr','tl','tv'].forEach(id => $('#'+id).addEventListener('input', upd)); upd();
+})();
+
+// ───────── existing + people ─────────
+(function existing(){
+  const cats = { all:'All', bio:'Bio-based', recycled:'Recycled', solar:'Solar', reflect:'Reflect and diffuse' };
+  $('#xFilters').innerHTML = Object.entries(cats).map(([k, v], i) => `<button data-f="${k}" class="${i ? '' : 'on'}">${v}</button>`).join('');
+  function render(f){ $('#xgrid').innerHTML = EXIST.filter(e => f === 'all' || e.c === f).map(e => `<div class="xcard"><span class="where">${e.w} · ${cats[e.c]}</span><h4>${e.n}</h4><p>${e.p}</p><span class="mat">${e.m}</span></div>`).join(''); }
+  $('#xFilters').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#xFilters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(b.dataset.f); };
+  render('all');
+  $('#people').innerHTML = PEOPLE.map(p => `<div class="person reveal"><b>${p.n}</b><div class="aff">${p.a}</div><p>${p.p}</p></div>`).join('');
+})();
+
+// ───────── moodboard ─────────
+const MART = {
+  phyllo(x,w,h){ const n = 420, cx = w/2, cy = h/2; for (let i = 0; i < n; i++){ const a = i * 2.39996, r = Math.sqrt(i) * Math.min(w,h) * .024; x.beginPath(); x.arc(cx + Math.cos(a)*r, cy + Math.sin(a)*r, 1.2 + (i/n)*3.6, 0, 7); x.fillStyle = i % 8 ? `rgba(240,194,94,${.35 + (i/n)*.5})` : C.leaf; x.fill(); } },
+  myco(x,w,h){ const R = rng(11); x.lineCap = 'round'; function br(px, py, a, len, d){ if (d > 7 || len < 3) return; const nx = px + Math.cos(a)*len, ny = py + Math.sin(a)*len; x.beginPath(); x.moveTo(px,py); x.lineTo(nx,ny); x.strokeStyle = `rgba(239,233,216,${.5 - d*.05})`; x.lineWidth = Math.max(.4, 2 - d*.25); x.stroke(); br(nx, ny, a + (R()-.5)*.9, len*.82, d+1); if (R() < .55) br(nx, ny, a + (R()-.5)*2.2, len*.7, d+1); }
+    for (let i = 0; i < 14; i++) br(R()*w, R()*h, R()*6.28, 22, 0); },
+  qrd(x,w,h){ const N = 13, ww = w / N; for (let i = 0; i < N; i++){ const d = (i*i) % N / (N-1); const g = x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(240,194,94,.15)'); g.addColorStop(1,`rgba(240,194,94,${.2 + d*.6})`); x.fillStyle = g; x.fillRect(i*ww + 1.5, h*(1 - .15 - d*.75), ww - 3, h*(.15 + d*.75)); } },
+  eel(x,w,h){ const R = rng(5); for (let i = 0; i < 160; i++){ const y = R()*h, len = 60 + R()*140, x0 = R()*w - 40; x.beginPath(); x.moveTo(x0, y); x.bezierCurveTo(x0 + len*.3, y - 14*R(), x0 + len*.7, y + 14*R(), x0 + len, y + (R()-.5)*20);
+    x.strokeStyle = `rgba(${R() > .5 ? '143,209,138' : '200,190,140'},${.25 + R()*.35})`; x.lineWidth = 1 + R()*2.5; x.stroke(); } },
+  gyroid(x,w,h){ const s = .09; const img = x.createImageData(w, h); for (let py = 0; py < h; py++) for (let px = 0; px < w; px++){ const X = px*s, Y = py*s, Z = 1.7; const v = Math.sin(X)*Math.cos(Y) + Math.sin(Y)*Math.cos(Z) + Math.sin(Z)*Math.cos(X);
+    const e = Math.exp(-v*v*14); const i = (py*w + px)*4; img.data[i] = 11 + e*144; img.data[i+1] = 18 + e*193; img.data[i+2] = 15 + e*215; img.data[i+3] = 255; } x.putImageData(img, 0, 0); },
+  waves(x,w,h){ const s = [[w*.2, h*.3],[w*.8, h*.7]]; const img = x.createImageData(w, h); for (let py = 0; py < h; py++) for (let px = 0; px < w; px++){ let v = 0; for (const [sx, sy] of s) v += Math.sin(Math.hypot(px-sx, py-sy) * .16); v = (v + 2) / 4;
+    const i = (py*w + px)*4; img.data[i] = 11 + v*v*229; img.data[i+1] = 18 + v*v*176; img.data[i+2] = 15 + v*80; img.data[i+3] = 255; } x.putImageData(img, 0, 0); },
+  wool(x,w,h){ const R = rng(9); for (let i = 0; i < 380; i++){ const x0 = R()*w, y0 = R()*h, a = R()*6.28, l = 20 + R()*50; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + Math.cos(a+1)*l*.5, y0 + Math.sin(a+1)*l*.5, x0 + Math.cos(a)*l, y0 + Math.sin(a)*l);
+    x.strokeStyle = `rgba(${200 + R()*40|0},${160 + R()*40|0},${100 + R()*30|0},${.3 + R()*.4})`; x.lineWidth = .8 + R()*1.4; x.stroke(); } },
+  cork(x,w,h){ const R = rng(4); const pts = Array.from({length:90}, () => [R()*w, R()*h]); const img = x.createImageData(w, h);
+    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++){ let d1 = 1e9, d2 = 1e9; for (const p of pts){ const d = (px-p[0])**2 + (py-p[1])**2; if (d < d1){ d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+      const e = Math.sqrt(d2) - Math.sqrt(d1); const v = e < 1.6 ? 1 : .25 + Math.min(1, Math.sqrt(d1)/22)*.25; const i = (py*w+px)*4; img.data[i] = 60 + v*150; img.data[i+1] = 40 + v*105; img.data[i+2] = 25 + v*60; img.data[i+3] = 255; } x.putImageData(img, 0, 0); },
+  hex(x,w,h){ ART.resonator(x, w, h, 1.3); },
+  spectro(x,w,h){ x.fillStyle = '#070b09'; x.fillRect(0,0,w,h); const R = rng(21); for (let i = 0; i < 70; i++){ const bx = R()*w, by = h*(.1 + R()*.45), col = [C.leaf, C.sky, '#b6e3a8'][i%3]; x.beginPath(); for (let k = 0; k < 14; k++) x.lineTo(bx + k*1.5, by + Math.sin(k*.6)*6 - k*.6); x.strokeStyle = col; x.lineWidth = 2; x.stroke(); }
+    const g = x.createLinearGradient(0, h*.65, 0, h); g.addColorStop(0, 'rgba(239,138,114,0)'); g.addColorStop(1, 'rgba(239,138,114,.55)'); x.fillStyle = g; x.fillRect(0, h*.65, w, h*.35); },
+  louver(x,w,h){ for (let i = 0; i < 9; i++){ const y = 14 + i * (h - 28) / 9; x.save(); x.translate(w/2, y); x.transform(1, 0, -.35, 1, 0, 0); const g = x.createLinearGradient(-w*.4, 0, w*.4, 0); g.addColorStop(0, '#1d3552'); g.addColorStop(.5, '#3b6a94'); g.addColorStop(1, '#1d3552'); x.fillStyle = g; x.fillRect(-w*.42, 0, w*.84, (h-28)/9 - 5);
+    x.strokeStyle = 'rgba(155,211,230,.3)'; for (let k = -6; k <= 6; k++){ x.beginPath(); x.moveTo(k * w*.065, 0); x.lineTo(k * w*.065, (h-28)/9 - 5); x.stroke(); } x.restore(); } x.beginPath(); x.arc(w*.85, 22, 12, 0, 7); x.fillStyle = '#ffe3a0'; x.fill(); },
+  flip(x,w,h){ ART.facade(x, w, h, 2.1); },
+  ring(x,w,h){ ART.window(x, w, h, .8); },
+  strata(x,w,h){ const R = rng(13); let y = 0; while (y < h){ const th = 6 + R()*22; const hue = [[176,120,80],[200,150,100],[150,100,70],[214,176,120]][R()*4|0]; x.fillStyle = `rgb(${hue.join(',')})`; x.beginPath(); x.moveTo(0, y); for (let px = 0; px <= w; px += 10) x.lineTo(px, y + Math.sin(px*.02 + y)*2.5); x.lineTo(w, y + th + 3); x.lineTo(0, y + th + 3); x.fill(); y += th; }
+    x.fillStyle = 'rgba(10,15,13,.25)'; x.fillRect(0,0,w,h); },
+  map(x,w,h){ ART.commons(x, w, h, 1.2); },
+  skin(x,w,h){ for (let i = 0; i < 26; i++){ x.beginPath(); for (let px = 0; px <= w; px += 3){ const y = i * h/24 + Math.sin(px*.04 + i*.6)*6 + Math.sin(px*.011 + i)*10; x.lineTo(px, y); } x.strokeStyle = `rgba(233,${180 + i*2},${120 + i*3},${.25 + (i%3)*.12})`; x.lineWidth = 2; x.stroke(); } },
+};
+(function mood(){
+  const g = $('#moodGrid');
+  g.innerHTML = MOOD.map((m, i) => `<figure class="tile reveal" data-tag="${m.tag}"><canvas data-i="${i}"></canvas><figcaption class="cap"><span class="tag ${tagCls[m.tag]}">${tagName[m.tag]}</span><h5>${m.t}</h5><p>${m.d}</p></figcaption></figure>`).join('');
+  const done = new WeakSet();
+  const ob = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || done.has(e.target)) return; done.add(e.target); paint(e.target); }), { rootMargin:'300px' });
+  function paint(cv){ const m = MOOD[+cv.dataset.i]; const w = cv.clientWidth || 260, h = Math.round(w * .78 * m.h); const [x] = fitCanvas(cv, h); x.fillStyle = C.bg; x.fillRect(0,0,w,h);
+    if (['gyroid','waves','cork'].includes(m.draw)){ // pixel art at 1x for speed, then scale
+      const off = document.createElement('canvas'); off.width = Math.round(w/2); off.height = Math.round(h/2); const ox = off.getContext('2d'); MART[m.draw](ox, off.width, off.height); x.imageSmoothingEnabled = true; x.drawImage(off, 0, 0, w, h);
+    } else MART[m.draw](x, w, h); }
+  g.querySelectorAll('canvas').forEach(c => { const m = MOOD[+c.dataset.i]; c.style.height = Math.round((c.clientWidth || 260) * .78 * m.h) + 'px'; ob.observe(c); });
+  $('#mFilters').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#mFilters').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); const f = b.dataset.f; g.querySelectorAll('.tile').forEach(t => t.classList.toggle('dim', f !== 'all' && t.dataset.tag !== f)); };
+})();
+
+$('#srcList').innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join('');
+watch();
+</script>
+</body>
+</html>
