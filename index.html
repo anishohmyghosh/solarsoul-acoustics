@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
 <body>
 <div class="grain" aria-hidden="true"></div>
 <nav class="nav" aria-label="Sections">
-  <a href="#top" class="brand"><span class="ring-dot"></span><span><b>SOUL</b>AR</span><small>acoustics</small></a>
+  <a href="#top" class="brand"><span class="ring-dot"></span><span><b>SOULAR</b></span><small>acoustics</small></a>
   <div class="nav-links">
     <a href="#cycle">Cycle</a><a href="#noise">Noise</a><a href="#concepts">Concepts</a><a href="#existing">Existing</a><a href="#mood">Moodboard</a><a href="#sources">Sources</a>
   </div>
@@ -196,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--dim);fon
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <p class="eyebrow">Grown, tuned, returned</p>
-    <h1><b>SOUL</b><em>AR</em><span>acoustics</span></h1>
+    <h1><b>SOULAR</b><span>acoustics</span></h1>
     <p class="hero-sub">Sound materials that start as sunlight and end as soil. Grow them, tune them to the room, let the room listen back, then return them to the field. Softer cities, louder birds.</p>
     <div class="hero-cta"><a class="pill gold" href="#cycle">See the cycle</a><a class="pill ghost" href="#noise">Why noise matters</a><a class="pill ghost" href="#mood">Moodboard</a></div>
   </div>
@@ -486,43 +486,34 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 function watch(){ document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el)); }
 
-// ───────── hero: sun + rings + wave lines ─────────
+// ───────── hero: a calm sun over grass (no rings; motion is a slow breath, barely noticeable) ─────────
 (function hero(){
   const cv = $('#heroCanvas'); let x, w, h, t = 0, vis = true;
-  function size(){ const dpr = Math.min(devicePixelRatio||1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w*dpr; cv.height = h*dpr; x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); }
-  size(); addEventListener('resize', size);
-  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
-  function frame(){
-    requestAnimationFrame(frame); if (!vis) return; t += reduce ? 0 : 0.006;
+  function size(){ const dpr = Math.min(devicePixelRatio||1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w*dpr; cv.height = h*dpr; x = cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); if (reduce) draw(); }
+  function draw(){
     x.clearRect(0,0,w,h);
     const cx = w * (w > 900 ? .72 : .5), cy = h * (w > 900 ? .46 : .3);
-    const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w,h)*.55);
-    g.addColorStop(0,'rgba(255,226,150,.35)'); g.addColorStop(.25,'rgba(240,194,94,.12)'); g.addColorStop(1,'rgba(10,15,13,0)');
+    const breath = 1 + Math.sin(t) * .04;                 // ±4% glow over ~50 s
+    const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.min(w,h) * .55 * breath);
+    g.addColorStop(0,'rgba(255,226,150,.32)'); g.addColorStop(.25,'rgba(240,194,94,.11)'); g.addColorStop(1,'rgba(10,15,13,0)');
     x.fillStyle = g; x.fillRect(0,0,w,h);
-    // rings: sound spreading from a sun, some absorbed (fading leaf) some reflected (gold)
-    for (let i = 0; i < 14; i++){
-      const r = ((i / 14 + t * .5) % 1) * Math.min(w,h) * .62 + 30;
-      const a = 1 - r / (Math.min(w,h)*.65);
-      x.beginPath();
-      for (let k = 0; k <= 160; k++){
-        const th = k / 160 * Math.PI * 2;
-        const wob = Math.sin(th * 7 + t * 4 + i) * 3 * a + Math.sin(th * 13 - t * 3) * 1.5;
-        const px = cx + Math.cos(th) * (r + wob), py = cy + Math.sin(th) * (r + wob);
-        k ? x.lineTo(px, py) : x.moveTo(px, py);
-      }
-      x.strokeStyle = i % 3 === 0 ? `rgba(143,209,138,${a*.35})` : `rgba(240,194,94,${a*.28})`;
-      x.lineWidth = 1.2; x.stroke();
-    }
-    x.beginPath(); x.arc(cx, cy, 26, 0, Math.PI*2); x.fillStyle = '#ffe3a0'; x.shadowColor = C.gold; x.shadowBlur = 40; x.fill(); x.shadowBlur = 0;
-    // grass/fiber strands at bottom, swaying
+    x.beginPath(); x.arc(cx, cy, 26, 0, Math.PI*2); x.fillStyle = '#ffe3a0'; x.shadowColor = C.gold; x.shadowBlur = 36; x.fill(); x.shadowBlur = 0;
     const R = rng(7);
     for (let i = 0; i < 140; i++){
-      const bx = R() * w, bh = 40 + R() * 120, sway = Math.sin(t * 3 + bx * .01) * 14;
+      const bx = R() * w, bh = 40 + R() * 120, sway = Math.sin(t * 1.5 + bx * .01) * 5;
       x.beginPath(); x.moveTo(bx, h); x.quadraticCurveTo(bx + sway * .4, h - bh * .5, bx + sway, h - bh);
       x.strokeStyle = `rgba(${R()>.5?'143,209,138':'95,192,160'},${.15 + R()*.2})`; x.lineWidth = 1; x.stroke();
     }
   }
-  frame();
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
+  if (reduce) return;
+  let last = 0;
+  (function frame(now = 0){
+    requestAnimationFrame(frame);
+    if (!vis || now - last < 66) return;                // ~15 fps is plenty for motion this slow
+    t += Math.min(now - last, 100) / 1000 * (2 * Math.PI / 50); last = now; draw();
+  })();
 })();
 
 // ───────── cycle ─────────
